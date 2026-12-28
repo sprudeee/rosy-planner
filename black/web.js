@@ -44,7 +44,13 @@ const bellCard=g=>{if(!canBell()||A.nobell&&!code)return;if(code&&A.sent&&!bell)
 // ---------- who ----------
 const who=(async()=>{if(CLIENT&&ok()&&can(DRV)){try{const u=(await(await api('drive/v3/about?fields=user(permissionId,emailAddress)')).json()).user;if(u?.permissionId){A.uid=u.permissionId;A.hint=u.emailAddress||'';put()}}catch(e){if(e.code=='not_granted')ask='Saving to Google is not switched on yet. Your entries stay on this device for now.'}}gate();return A.uid||null})();
 // things sent along with a notification (a new reminder, say) wait here until the planner picks them up
-window.INBOX=async f=>{try{const c=await caches.open('inbox-'+ID);for(const r of(await c.keys()).sort((a,b)=>a.url<b.url?-1:1)){const d=await(await c.match(r)).json().catch(()=>0);await c.delete(r);if(d)f(d)}}catch{}};
+// When a newer version of the app exists, load it first, so an old page never swallows something it does not know yet.
+let old=!!navigator.serviceWorker?.controller,turn=0;const typing=()=>/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&document.activeElement.type!='checkbox'||!!document.querySelector('dialog[open]');
+const renewPage=()=>{if(turn&&!typing())location.reload()};navigator.serviceWorker?.addEventListener?.('controllerchange',()=>{if(old)turn=1;old=true;renewPage()});
+const newer=async()=>{if(turn)return true;if(!old)return false;try{const r=await navigator.serviceWorker.getRegistration();if(!r)return false;await Promise.race([r.update(),new Promise(k=>setTimeout(k,5e3))]);return!!(turn||r.installing||r.waiting||r.active&&r.active!=navigator.serviceWorker.controller)}catch{return false}};
+// Daily goals can also come in a private link, #goals=kcal-protein-carbs-fat-sugar-saturated. The numbers stay in the browser.
+const inLink=()=>{const m=location.hash.match(/^#goals=(\d{3,5})((?:-\d{1,4}){5})$/);if(!m||!MINE)return;history.replaceState(null,'',HOME);const[p,cb,ft,sg,st]=m[2].slice(1).split('-').map(Number);return{fit:{kcal:+m[1],p,cb,ft,sg,st},go:'macros'}};
+window.INBOX=async f=>{const g=inLink();if(g)f(g);if(await newer()){renewPage();return}try{const c=await caches.open('inbox-'+ID);for(const r of(await c.keys()).sort((a,b)=>a.url<b.url?-1:1)){const d=await(await c.match(r)).json().catch(()=>0);await c.delete(r);if(d)f(d)}}catch{}};
 navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data=='inbox')window.INBOX_IN?.()});
 window.claude={use:async n=>{const id=await who;if(!CLIENT||!id)return null;if(n=='user')return{id:async()=>id};if(n=='db')return can(DRV)?db:null;if(n=='mcp')return can(CAL)?mcp:null;return null}};
 const back=()=>{if(document.visibilityState!='visible')return;touched=0;if(ok()){if(subs.size)poll();watch.forEach(f=>f())}else renew()};
