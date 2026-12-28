@@ -61,6 +61,109 @@ shake|Protein shake|130|25|shake,protein,whey,smoothie
 cookie|Cookies, 2|160|2|cookie,biscuit,cake,cepum,croissant
 chocolate|Chocolate, 25 g|135|2|choc,candy,sweet,šokol,ice cream`.split('\n').map(l=>{const[f,t,k,p,w]=l.split('|');return{f,t,k:+k,p:+p,w:w.split(',')}});
 const FOOD=Object.fromEntries(FOODS.map(f=>[f.f,f])),guess=t=>{t=' '+String(t).toLowerCase();return FOODS.find(f=>f.w.some(w=>t.includes(' '+w)))?.f||'cloche'};
+// ---------- RECIPES ----------
+// What 100 g holds, close to the public USDA tables: kcal, protein, carbs, fat, fibre (g), iron, calcium, magnesium, potassium, vitamin C (mg)
+const LARDER=Object.fromEntries(`oats|379 13 68 6.5 10 4.3 52 138 362 0
+milk|50 3.4 4.8 2 0 0 120 11 150 0
+yoghurt|73 10 4 2 0 0.1 115 11 141 0
+cottage|98 11 3.4 4.3 0 0.1 83 8 104 0
+eggs|143 12.6 0.7 9.5 0 1.8 56 12 138 0
+cheese|400 25 1.5 33 0 0.3 720 28 80 0
+feta|264 14 4 21 0 0.7 493 19 62 0
+mozzarella|280 22 2.2 20 0 0.3 505 20 76 0
+butter|717 0.9 0.1 81 0 0 24 2 24 0
+olive oil|884 0 0 100 0 0.6 1 0 1 0
+cream|193 2.7 3.7 19 0 0 100 9 125 1
+rye bread|250 8.5 48 3.3 6 2.8 73 40 166 0
+wholegrain bread|250 12 43 3.5 7 2.5 110 75 250 0
+wrap|300 8 50 8 4 2.5 100 25 130 0
+pasta|355 13 72 1.5 4 1.8 21 53 223 0
+rice|360 7 79 0.6 1.3 0.8 28 25 115 0
+buckwheat|343 13 71 3.4 10 2.2 18 231 460 0
+couscous|376 13 77 0.6 5 1.1 24 44 166 0
+flour|364 10 76 1 2.7 1.2 15 22 107 0
+potatoes|77 2 17 0.1 2.2 0.8 12 23 421 20
+sweet potato|86 1.6 20 0.1 3 0.6 30 25 337 2.4
+red lentils|358 24 63 2.2 11 7.4 48 59 668 1.7
+chickpeas, cooked|139 7 22.5 2.6 6.4 1.3 45 26 130 0
+kidney beans, cooked|105 7.5 18 0.7 6 1.8 45 32 260 1
+chicken breast|120 22.5 0 2.6 0 0.4 5 28 334 0
+minced turkey|148 19.7 0 7.7 0 1.1 21 24 240 0
+lean minced beef|176 20 0 10 0 2.2 12 20 321 0
+beef strips|150 22 0 6.5 0 2 10 22 340 0
+pork loin|143 21 0 6 0 0.8 6 24 370 0
+salmon|208 20 0 13.4 0 0.3 9 27 363 4
+cod|82 18 0 0.7 0 0.4 16 32 413 1
+tuna in water|116 25.5 0 0.8 0 1.5 11 27 237 0
+prawns|85 20 0 0.5 0 0.5 64 35 259 0
+smoked salmon|117 18 0 4.3 0 0.9 11 18 175 0
+tofu|144 17 2.8 8.7 2.3 2.7 350 58 237 0
+spinach|23 2.9 3.6 0.4 2.2 2.7 99 79 558 28
+broccoli|34 2.8 6.6 0.4 2.6 0.7 47 21 316 89
+tomatoes|18 0.9 3.9 0.2 1.2 0.3 10 11 237 14
+tinned tomatoes|32 1.6 7 0.3 1.9 1.3 34 20 293 9
+red pepper|31 1 6 0.3 2.1 0.4 7 12 211 128
+carrots|41 0.9 9.6 0.2 2.8 0.3 33 12 320 6
+onion|40 1.1 9.3 0.1 1.7 0.2 23 10 146 7
+courgette|17 1.2 3.1 0.3 1 0.4 16 18 261 18
+mushrooms|22 3.1 3.3 0.3 1 0.5 3 9 318 2
+cucumber|15 0.7 3.6 0.1 0.5 0.3 16 13 147 3
+beetroot, cooked|44 1.7 10 0.2 2 0.8 16 23 305 4
+white cabbage|25 1.3 5.8 0.1 2.5 0.5 40 12 170 37
+green beans|31 1.8 7 0.2 2.7 1 37 25 211 12
+peas|81 5.4 14.5 0.4 5.7 1.5 25 33 244 40
+salad leaves|15 1.4 2.9 0.2 1.3 0.9 36 13 194 9
+avocado|160 2 8.5 14.7 6.7 0.6 12 29 485 10
+banana|89 1.1 22.8 0.3 2.6 0.3 5 27 358 9
+apple|52 0.3 13.8 0.2 2.4 0.1 6 5 107 5
+berries|50 0.9 12 0.4 4.5 0.5 20 14 120 25
+orange|47 0.9 11.8 0.1 2.4 0.1 40 10 181 53
+lemon juice|22 0.4 6.9 0.2 0.3 0.1 6 6 103 39
+walnuts|654 15 14 65 6.7 2.9 98 158 441 1
+almonds|579 21 22 50 12.5 3.7 269 270 733 0
+peanut butter|598 22 22 51 5 1.7 49 168 558 0
+pumpkin seeds|559 30 11 49 6 8.8 46 592 809 2
+chia seeds|486 17 42 31 34 7.7 631 335 407 2
+honey|304 0.3 82 0 0.2 0.4 6 2 52 0
+dark chocolate|598 7.8 46 43 11 12 73 228 715 0
+coconut milk|150 1.5 3 15 0 1.5 10 25 150 1
+soy sauce|60 10 6 0 0.8 1.9 20 43 212 0
+hummus|230 7.5 15 16 5.5 2.4 45 70 280 0`.split('\n').map(l=>{const[k,v]=l.split('|');return[k,v.split(' ').map(Number)]}));
+// key | meals | picture | minutes | name | ingredients for one portion in g | steps
+const RECIPES=`oatberry|b|oats|10|Porridge with berries and walnuts|oats 60, milk 250, berries 100, walnuts 15, honey 8|Simmer the oats in the milk for 5 minutes, stirring.;Top with the berries, chopped walnuts and honey.
+eggrye|b|eggs|10|Scrambled eggs on rye|eggs 150, rye bread 70, spinach 60, tomatoes 80, butter 6|Wilt the spinach in half of the butter and set it aside.;Scramble the eggs gently in the rest.;Serve on toasted rye with the spinach and tomatoes.
+skyrbowl|b|yoghurt|5|Yoghurt bowl with banana and seeds|yoghurt 250, banana 100, berries 80, pumpkin seeds 15, oats 30, honey 6|Spoon the yoghurt into a bowl.;Slice the banana over it and add the berries.;Finish with oats, seeds and honey.
+cotpan|b|pancakes|20|Cottage cheese pancakes|cottage 180, eggs 60, flour 35, berries 80, yoghurt 60, butter 7|Mash the cottage cheese with the egg and flour.;Shape small pancakes and fry in butter for 3 minutes a side.;Serve with yoghurt and berries.
+avotoast|b|avocado|10|Avocado toast with egg|wholegrain bread 80, avocado 80, eggs 100, tomatoes 80, lemon juice 5|Boil the eggs for 7 minutes.;Mash the avocado with lemon and a pinch of salt.;Spread on toast and top with sliced egg and tomato.
+overnight|b|berries|5|Overnight oats with chia|oats 50, chia seeds 15, milk 150, yoghurt 100, apple 100, almonds 10|Mix the oats, chia, milk and yoghurt in a jar.;Leave in the fridge overnight.;Top with grated apple and almonds in the morning.
+salmonrye|b|rye|5|Smoked salmon on rye|rye bread 80, cottage 100, smoked salmon 70, cucumber 80, lemon juice 5|Spread the cottage cheese on the bread.;Add the salmon and cucumber, then lemon and black pepper.
+omelette|b|eggs|12|Mushroom and cheese omelette|eggs 160, mushrooms 100, cheese 20, spinach 40, olive oil 5, wholegrain bread 40|Fry the mushrooms in the oil until golden.;Add the beaten eggs, then the spinach and cheese.;Fold and serve with toast.
+chickrice|ld|chicken|25|Lemon chicken with rice and broccoli|chicken breast 160, rice 70, broccoli 180, olive oil 9, lemon juice 15|Cook the rice.;Fry the chicken in the oil for 6 minutes a side.;Steam the broccoli for 4 minutes.;Squeeze the lemon over everything.
+lentilsoup|ld|soup|30|Red lentil and carrot soup|red lentils 80, carrots 120, onion 60, tinned tomatoes 150, olive oil 8, wholegrain bread 50|Soften the onion and carrot in the oil.;Add the lentils, tomatoes and 400 ml of water.;Simmer for 20 minutes, blend if you like, and serve with bread.
+tunasalad|l|salad|12|Tuna, bean and egg salad|tuna in water 110, kidney beans, cooked 100, eggs 60, salad leaves 60, tomatoes 120, cucumber 80, olive oil 10|Boil the egg for 8 minutes.;Toss the beans, vegetables and leaves with the oil.;Top with the tuna and egg.
+turkeywrap|l|sandwich|15|Turkey and hummus wrap|wrap 70, minced turkey 130, hummus 40, red pepper 80, salad leaves 40, olive oil 3|Fry the turkey in the oil with paprika until browned.;Spread hummus on the wrap.;Fill with turkey, pepper and leaves, then roll it up.
+buckchick|ld|chicken|25|Buckwheat bowl with chicken and beetroot|buckwheat 65, chicken breast 140, beetroot, cooked 120, feta 30, salad leaves 40, olive oil 7|Cook the buckwheat for 15 minutes.;Fry the chicken in the oil and slice it.;Serve with beetroot, leaves and crumbled feta.
+chickpeabowl|l|salad|15|Chickpea and feta couscous|couscous 60, chickpeas, cooked 130, feta 40, cucumber 100, tomatoes 120, olive oil 7, lemon juice 10|Pour 90 ml of hot water over the couscous and cover for 5 minutes.;Stir in everything else and season.
+jacket|l|potatoes|15|Baked potato with cottage cheese and tuna|potatoes 330, cottage 130, tuna in water 80, salad leaves 50, olive oil 4|Prick the potato and microwave for 9 minutes, or bake for an hour.;Split it and fill with cottage cheese and tuna.;Serve with leaves and oil.
+friedrice|ld|rice|20|Egg fried rice with prawns|rice 70, prawns 130, eggs 60, peas 80, carrots 60, olive oil 8, soy sauce 12|Cook the rice, ideally earlier in the day.;Fry the carrot, peas and prawns in the oil for 4 minutes.;Push aside, scramble the egg, then add the rice and soy sauce.
+coldbeet|l|soup|15|Cold beetroot soup with egg|beetroot, cooked 200, yoghurt 250, cucumber 100, eggs 60, potatoes 200|Boil the potatoes, and the egg for 8 minutes.;Grate the beetroot and cucumber into the yoghurt and thin with water.;Add dill, top with the egg and serve with the potatoes.
+capresesand|l|sandwich|8|Mozzarella, tomato and chicken sandwich|wholegrain bread 100, chicken breast 80, mozzarella 40, tomatoes 100, salad leaves 20, olive oil 4|Use chicken left from yesterday, or fry thin slices for 5 minutes.;Layer everything on the bread and toast until the cheese melts.
+salmonpot|d|salmon|30|Baked salmon with potatoes and green beans|salmon 140, potatoes 280, green beans 150, olive oil 5, lemon juice 10|Roast the halved potatoes in the oil at 200 °C for 30 minutes.;Add the salmon for the last 12 minutes.;Boil the beans for 4 minutes and finish with lemon.
+bolognese|d|pasta|35|Beef bolognese|pasta 75, lean minced beef 120, tinned tomatoes 200, carrots 60, onion 50, olive oil 4, cheese 10|Fry the onion and carrot in the oil, then brown the beef.;Add the tomatoes and simmer for 20 minutes.;Stir into the cooked pasta and grate the cheese on top.
+beefstir|d|steak|20|Beef and pepper stir-fry|beef strips 150, red pepper 150, broccoli 100, rice 65, olive oil 8, soy sauce 15|Cook the rice.;Fry the beef on high heat for 2 minutes and take it out.;Fry the vegetables for 4 minutes, return the beef and add the soy sauce.
+codtray|d|salmon|30|Cod tray bake with tomatoes|cod 180, potatoes 280, tomatoes 200, courgette 120, olive oil 12|Slice the potatoes thinly and roast in the oil at 200 °C for 20 minutes.;Add the courgette, tomatoes and cod.;Bake for 12 more minutes.
+turkeychili|d|soup|35|Turkey chilli with beans|minced turkey 130, kidney beans, cooked 130, tinned tomatoes 200, red pepper 100, onion 50, rice 45, olive oil 4|Brown the turkey with the onion and pepper in the oil.;Add the tomatoes, beans, chilli and cumin.;Simmer for 20 minutes and serve with rice.
+chickcurry|d|chicken|30|Chicken and spinach curry|chicken breast 150, coconut milk 90, spinach 120, tinned tomatoes 120, onion 60, rice 60, olive oil 4|Soften the onion in the oil with curry powder.;Add the chicken, tomatoes and coconut milk, and simmer for 15 minutes.;Stir in the spinach and serve with rice.
+porkcab|d|steak|30|Pork loin with braised cabbage|pork loin 150, white cabbage 200, carrots 60, potatoes 250, olive oil 8, cream 20|Boil the potatoes.;Braise the cabbage and carrot in half of the oil and a splash of water for 15 minutes.;Fry the pork for 3 minutes a side and stir the cream into the pan.
+tofubowl|d|broccoli|25|Crispy tofu with greens|tofu 180, broccoli 150, green beans 80, rice 60, olive oil 6, soy sauce 15|Press and cube the tofu, then fry in the oil until golden.;Steam the greens for 4 minutes.;Serve on rice with the soy sauce.
+sweetchick|d|chicken|35|Roast chicken with sweet potato|chicken breast 160, sweet potato 280, red pepper 100, salad leaves 50, feta 25, olive oil 8|Cube the sweet potato and pepper and roast in the oil at 200 °C for 15 minutes.;Add the chicken and roast for 18 more minutes.;Serve on leaves with feta.
+pizzaflat|d|pizza|20|Quick wholegrain pizza toast|wholegrain bread 110, tinned tomatoes 80, mozzarella 60, mushrooms 80, spinach 40, chicken breast 60|Fry the chicken and mushrooms for 6 minutes.;Spread the tomato on the bread and add everything, cheese last.;Grill for 5 minutes.
+applepb|s|apple|3|Apple with peanut butter|apple 180, peanut butter 25|Slice the apple and dip it.
+cotberry|s|cottage|3|Cottage cheese with berries|cottage 180, berries 100, honey 6|Spoon the berries and honey over the cottage cheese.
+choconut|s|chocolate|3|Yoghurt with dark chocolate and almonds|yoghurt 180, dark chocolate 10, almonds 12, orange 100|Chop the chocolate and almonds over the yoghurt.;Eat with the orange.
+eggsnack|s|eggs|10|Eggs, carrots and hummus|eggs 100, carrots 120, hummus 40|Boil the eggs for 8 minutes.;Cut the carrots into sticks and dip them.
+bananashake|s|shake|4|Banana and oat shake|banana 110, milk 250, yoghurt 100, oats 20, peanut butter 10|Blend everything until smooth.`.split('\n').map(l=>{const[k,m,f,min,t,ing,how]=l.split('|'),parts=ing.match(/[^,]+(?:, cooked)? \d+/g).map(x=>x.trim().match(/^(.*) (\d+)$/).slice(1)),n=Array(10).fill(0);for(const[i,g]of parts)LARDER[i].forEach((v,j)=>n[j]+=v*g/100);return{k,m,f,min:+min,t,parts,how:how.split(';'),n:n.map((v,j)=>j==5?Math.round(v*10)/10:Math.round(v))}}),RECIPE=Object.fromEntries(RECIPES.map(r=>[r.k,r]));
+// The same day gives both planners the same idea. With targets set, the closest half of the list takes turns.
 {
 const $=q=>document.querySelector(q),KEY=LOOK.key,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -272,7 +375,7 @@ return`<section class="c lib wide" id="lib"><div class="kinds" role="group" aria
 ${q&&!exact?`<p class="lab" style="margin:18px 0 0">Add “${esc(find.trim())}” as your own. Which muscle does it train most?</p><div class="chips">${Object.entries(NAMES).map(([k,l])=>`<button data-a="own" data-v="${k}" class="${k==pick?'gold':''}">${l}</button>`).join('')}</div>`:''}</div></section>`};
 const SPOTS={1:[[50,46,64]],2:[[33,45,50],[67,49,50]],3:[[50,31,44],[31,58,44],[69,58,44]],4:[[33,33,40],[67,33,40],[33,64,40],[67,64,40]]};
 const spots=n=>SPOTS[n]||(n<7?[[27,33,35],[50,29,35],[73,33,35],[27,63,35],[50,67,35],[73,63,35]]:[[28,28,28],[50,24,28],[72,28,28],[22,49,28],[50,48,28],[78,49,28],[29,70,28],[50,73,28],[71,70,28]]);
-const art=m=>m.f&&FOOD[m.f]?m.f:guess(m.t),many_=q=>q==.5?'½':q==1.5?'1½':q==2.5?'2½':q;
+const art=m=>m.f&&FOOD[m.f]?m.f:RECIPE[m.r]?.f||guess(m.t),many_=q=>q==.5?'½':q==1.5?'1½':q==2.5?'2½':q;
 const plate=(q,l,ms,sl)=>{const a=ms.filter(m=>m.w==q),c=a.reduce((x,m)=>x+(+m.kcal||0),0),p=a.reduce((x,m)=>x+(+m.p||0),0),at_=spots(a.length),b=a.find(m=>m.id==bite);
 return`<div class="plate${q==sl?' on':''}" data-a="slot" data-v="${q}" data-plate="${q}"><h3><button data-a="slot" data-v="${q}" aria-pressed="${q==sl}">${l}</button><span>${c?num(c)+' kcal':''}</span></h3><div class="dish"><img src="${pic('plate')}" alt="">${a.slice(0,9).map((m,i)=>`<button class="fd${m.id==bite?' on':''}" data-key="${m.id}" data-a="bite" data-v="${m.id}" style="left:${at_[i][0]}%;top:${at_[i][1]}%;width:${at_[i][2]*.86}%${m.id==landing?';visibility:hidden':''}" aria-label="${esc(m.t)}, ${num(m.kcal)} kcal. Change or remove"><img src="img/f-${art(m)}.webp" alt="">${m.q&&m.q!=1?`<sup>${many_(m.q)}×</sup>`:''}</button>`).join('')}${a.length?'':`<div class="void">${q==sl?'Tap a food below<br>to fill this plate':'Empty'}</div>`}</div>
 <div class="tray">${b?`<div>${esc(b.t)}<small>${[b.kcal&&num(b.kcal)+' kcal',b.p&&num(b.p)+' g protein'].filter(Boolean).join(', ')||'No numbers'}</small></div><button data-a="part" data-v="-" aria-label="Smaller portion">−</button><button data-a="part" data-v="+" aria-label="Bigger portion">+</button><button data-a="uneat" data-v="${b.id}" aria-label="Remove ${esc(b.t)}">×</button>`:a.length?`<span>${a.slice(0,9).map(m=>esc(m.t.split(',')[0])).join(', ')}${a.length>9?` and ${a.length-9} more`:''}${p?`<small>${num(p)} g protein</small>`:''}</span>`:''}</div></div>`};
@@ -290,7 +393,7 @@ ${library()}
 <section class="c" id="eat"><div class="t"><h2>Meals</h2><div class="day">${sum1('kcal',k,+t.kcal,'kcal')}${sum1('p',pr,+t.p,'g protein')}</div><button data-a="aims">${aims?'Close':t.kcal||t.p?'Edit targets':'Set targets'}</button></div>
 ${aims?`<form id="ft">${[['kcal','Calories a day'],['p','Protein, g'],['water','Water, glasses']].map(([f,l])=>`<label>${l}<input id="a${f}" inputmode="numeric" value="${t[f]||''}" placeholder="${f=='water'?8:'No target'}"></label>`).join('')}<button class="gold">Save</button></form>`:''}
 <div class="plates">${Object.entries(SLOTS).map(([q,l])=>plate(q,l,ms,sl)).join('')}</div>
-</section><section class="c wide pantry" id="pantry"><div class="t"><h2>Add to ${SLOTS[sl].toLowerCase()}</h2><span>Numbers are approximate</span><input id="nosh" type="search" autocomplete="off" placeholder="Find a food" aria-label="Find a food" value="${esc(nosh)}"></div><div class="shelf" id="shelf">${shelf()}</div>
+</section>${cook(sl)}<section class="c wide pantry" id="pantry"><div class="t"><h2>Add to ${SLOTS[sl].toLowerCase()}</h2><span>Numbers are approximate</span><input id="nosh" type="search" autocomplete="off" placeholder="Find a food" aria-label="Find a food" value="${esc(nosh)}"></div><div class="shelf" id="shelf">${shelf()}</div>
 <form id="fm"><input id="mn" placeholder="Something else? Type it" aria-label="Meal" autocomplete="off"><input id="mk" inputmode="numeric" placeholder="kcal" aria-label="Calories"><input id="mp" inputmode="numeric" placeholder="g protein" aria-label="Protein in grams"><button class="gold">Add</button></form></section></div>`};
 // Small front or back outline on each exercise card
 const PATHS=new Map,P2=s=>{let p=PATHS.get(s);if(!p)PATHS.set(s,p=new Path2D(s));return p};
@@ -350,7 +453,7 @@ mus(v,b,stay){pick=pick==v?'':v;draw();body?.pick(pick,!stay)},turn(v){if(v==2)b
 lift(n,b){const on=lifts(day).find(e=>e.n==n);if(on)return A.unlift(on.id);const e=every().find(e=>e.n==n);if(e)addLift(e,b.querySelector('i')||b)},own(v,b){const n=find.trim();if(n)addLift({n,m:[v],h:[],c:0},b)},
 sip(v){drink((+D().water||0)+ +v)},slot(v){if(slotNow()==v&&bite===null)return;slot=v;bite=null;keepForm(draw)},bite(v){const m=D().meals?.find(m=>m.id==v);if(!m)return;bite=bite==v?null:v;slot=m.w;keepForm(draw)},
 part(v){const m=D().meals?.find(m=>m.id==bite);if(!m)return;const q=+m.q||1,n=Math.max(.5,Math.min(5,q+(v=='+'?.5:-.5)));if(n==q)return;const b=FOOD[m.f];m.kcal=Math.round(b?b.k*n:(+m.kcal||0)/q*n);m.p=Math.round(b?b.p*n:(+m.p||0)/q*n);m.q=n;go()},
-serve(f,b){const o=FOOD[f];serve({t:o.t,kcal:o.k,p:o.p,f},picOf(b))},again(id,b){const m=Object.values(S.days).flatMap(d=>d.meals||[]).find(m=>m.id==id);if(m)serve({t:m.t,kcal:m.kcal,p:m.p,...(m.q?{q:m.q}:{})},picOf(b))},uneat(id){const e=spotOf(id);bite=null;const out=()=>{const d=D();d.meals=(d.meals||[]).filter(m=>m.id!=id);go()};if(RM||!e)return out();const a=e.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-90%) scale(.6)'}],{duration:240,easing:'ease-in'});a.onfinish=out}});
+serve(f,b){const o=FOOD[f];serve({t:o.t,kcal:o.k,p:o.p,f},picOf(b))},again(id,b){const m=Object.values(S.days).flatMap(d=>d.meals||[]).find(m=>m.id==id);if(m)serve({t:m.t,kcal:m.kcal,p:m.p,...(m.r?{r:m.r}:{}),...(m.q?{q:m.q}:{})},picOf(b))},uneat(id){const e=spotOf(id);bite=null;const out=()=>{const d=D();d.meals=(d.meals||[]).filter(m=>m.id!=id);go()};if(RM||!e)return out();const a=e.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-90%) scale(.6)'}],{duration:240,easing:'ease-in'});a.onfinish=out}});
 const keepForm=f=>{const h=FREE.map(i=>[i,document.getElementById(i)?.value]);f();for(const[i,v]of h){const e=document.getElementById(i);if(e&&v)e.value=v}};
 // Drag a food onto any plate with a mouse or pen; a tap puts it on the chosen plate
 let haul=null,hauled=0;addEventListener('pointerdown',e=>{hauled=0;const b=e.target.closest?.('.fo');if(b&&e.pointerType!='touch'&&e.button==0)haul={b,x:e.clientX,y:e.clientY,g:null}});
@@ -413,6 +516,11 @@ if(id=='fc'){const a=val($('#ca').value);if(!need('#ca',a))return;const src=$('#
 else if(id=='fb'){const t=$('#bt').value.trim(),a=val($('#ba').value),d=Math.round(val($('#bd').value));if(!need('#bt',t)||!need('#ba',a)||!need('#bd',d>=1&&d<=31))return;M().bills=[...bills(),{id:nid(),t,a,d,c:$('#bc').value}];newBill=0;go()}
 else if(id=='fp'){const t=$('#pt').value.trim(),g=val($('#pg').value);if(!need('#pt',t)||!need('#pg',g))return;const p={id:nid(),t,now:0,goal:g};M().pots=[...pots(),p];potId=p.id;newPot=0;go()}
 else{const n=val($('#sa').value);if(!need('#sa',n))return;$('#sa').value='';intoJar(n)}},true);
+let turn=0;let steps=0;addEventListener('toggle',e=>{if(e.target.id=='how')steps=e.target.open},true);const ideas=sl=>{const t=S.fit||{},l=RECIPES.filter(r=>r.m.includes(sl)),part={b:.25,l:.33,d:.32,s:.1}[sl];if(!t.kcal&&!t.p)return l;const off=r=>(t.kcal?Math.abs(r.n[0]/(t.kcal*part)-1):0)+(t.p?Math.max(0,1-r.n[1]/(t.p*part)):0);const best=new Set([...l].sort((a,b)=>off(a)-off(b)).slice(0,Math.ceil(l.length/2)));return l.filter(r=>best.has(r))};
+const idea=(sl,k=day)=>{const l=ideas(sl),n=Math.round(at(k)/864e5);return l[(n*(sl=='b'||sl=='s'?1:3)+turn+(sl=='d'?1:0))%l.length]};
+const cook=sl=>{const r=idea(sl),n=r.n,unit=[['protein',1,'g'],['carbs',2,'g'],['fat',3,'g'],['fibre',4,'g']],mic=[['Iron',5],['Calcium',6],['Magnesium',7],['Potassium',8],['Vitamin C',9]];return`<section class="c wide cook" id="cook" data-key="cook-${r.k}"><div class="dish"><img class="pl" src="${pic('plate')}" alt=""><img class="fd1" src="img/f-${r.f}.webp" alt=""></div><div><p class="lab">${day==today?'Today’s':'This day’s'} ${SLOTS[sl].toLowerCase()} idea, ${r.min} minutes</p><h2>${r.t}</h2><p class="macro"><span><b>${num(n[0])}</b> kcal</span>${unit.map(([l,i,u])=>`<span><b>${n[i]}</b> ${u} ${l}</span>`).join('')}</p><p class="acts"><button class="gold" data-a="eatit" data-v="${r.k}">Add to ${SLOTS[sl].toLowerCase()}</button><button data-a="other">Another idea</button></p></div>
+<details id="how"${steps?' open':''}><summary>Ingredients and steps</summary><div class="two"><ul>${r.parts.map(([i,g])=>`<li><span>${i[0].toUpperCase()+i.slice(1)}</span><b>${g} ${/^(milk|lemon juice|soy sauce|coconut milk)$/.test(i)?'ml':'g'}</b></li>`).join('')}</ul><ol>${r.how.map(h=>`<li>${h}</li>`).join('')}</ol></div><p class="lab">One portion, raw weights. ${mic.map(([l,i])=>`${l} ${num(n[i])} mg`).join(', ')}. Numbers are approximate.</p></details></section>`};
+Object.assign(A,{other(){turn++;keepForm(draw)},eatit(k,b){const r=RECIPE[k];serve({t:r.t,kcal:r.n[0],p:r.n[1],r:k},b.closest('.cook').querySelector('.fd1'))}});
 // ---------- REMINDERS ----------
 // Each one lives in its day: rem {id:{h:'09:00' or '', t, d?:1 done, g?: Google Calendar event id}}.
 // Type it the way you would say it: "Wednesday 9 football with friends".
