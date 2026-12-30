@@ -199,3 +199,4 @@ button.fix,.t button.fix{background:none!important;box-shadow:none}
 /* WEB APP */
 .wrap{padding-top:max(22px,env(safe-area-inset-top))}#gate:empty{display:none}.gate{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:18px 0 26px}.gate>div{flex:1 1 320px}.gate p{margin:6px 0 0;line-height:1.45}#foot{margin-top:10px;text-align:center}#foot p{margin:18px 0 0}#foot p button{display:inline-block;margin:0 0 0 6px;padding:0 14px}
 .code{width:100%;margin-top:12px;font:14px/1.4 monospace;resize:none;word-break:break-all;height:64px;min-height:0}
+.door :is(#app,#nav,#note){display:none!important}.door #gate{padding-top:18px}.move a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none}.door .quiet{display:block;margin:0 auto 26px}
