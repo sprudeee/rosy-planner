@@ -14,36 +14,101 @@ Object.assign(LOOK,LOOK.looks['electric']);delete LOOK.looks;
 // key | name and portion | about kcal | about g protein | words that match it in typed meals
 const FOODS=`oats|Porridge, a bowl|270|10|oat,porridge,granola,muesli,auzu
 eggs|Eggs, 2 fried|185|13|egg,omelet,scrambled,ola
+bacon|Bacon, 2 slices|90|6|~bacon,~bekon
 toast|Toast with butter|115|3|toast,bread,baguette,maize
+croissant|Croissant|230|5|!croissant,!kruasān
+bagel|Bagel, plain|270|10|!bagel
+baguette|Baguette, 60 g|160|5|!baguette,!bagete
+butter|Butter, 10 g|75|0|~butter,~sviest
+honey|Honey, 1 tbsp|65|0|~honey,~medus
+peanuts|Peanut butter, 1 tbsp|95|4|~peanut butter
 rye|Rye bread, 2 slices|165|5|rye,rupjmaize
 pancakes|Pancakes, 3|340|9|pancake,waffle,pankūk
+waffle|Waffle|220|6|!waffle,!vafel
 yoghurt|Greek yoghurt, 150 g|110|15|yog,skyr,jogurt,kefir
 cottage|Cottage cheese, 150 g|145|18|cottage,curd,biezpien
+milk|Milk, 250 ml|120|8|~milk,~piens
 cheese|Cheese, 30 g|120|7|cheese,siers
 banana|Banana|105|1|banan
+strawberry|Strawberries, 150 g|50|1|strawb,zemeņ
+blueberries|Blueberries, 100 g|55|1|blueb,mellen
+grapes|Grapes, 150 g|105|1|~grapes,~vīnog
 apple|Apple|95|0|apple,ābol,pear
-orange|Orange|65|1|orange,mandarin,clementine,apelsīn
+pear|Pear|100|1|!pear ,!pears,!bumbier
+peach|Peach|60|1|!peach,!nectarine,!persik
+mango|Mango, 150 g|90|1|~mango
+pineapple|Pineapple, 150 g|75|1|!pineapple,!ananas
+watermelon|Watermelon, 300 g|90|2|!watermelon,!arbūz
+cherries|Cherries, 100 g|65|1|~cherr,~ķirš
+kiwi|Kiwi|40|1|~kiwi
+lemon|Lemon|15|0|~lemon,~citron
+orange|Orange|65|1|orange,mandarin,clementine,apelsīn,grapefruit
 berries|Berries, a handful|50|1|berr,strawb,raspb,ogas
 avocado|Avocado, half|160|2|avocado,guacamole
 coffee|Coffee with milk|40|2|coffee,latte,cappuccino,tea,kafija,flat white
+tea|Tea, no sugar|2|0|!tea ,!green tea,!tēja
+energy|Energy drink, no sugar, 500 ml|10|0|!energy,!monster,!red bull,!redbull,!enerģ
+cola|Cola, 330 ml|140|0|!cola,!coke,!pepsi,!soda,!lemonade,!limonād,!fanta,!sprite
+juice|Juice, 250 ml|110|1|!juice,!orange juice,!apple juice,!sula
+beer|Beer, 500 ml|215|2|!beer,!alus
+wine|Wine, 150 ml|125|0|!wine,!vīns
 chicken|Chicken breast, 150 g|245|46|chicken,turkey,vista
+drumstick|Chicken drumstick|155|19|!drumstick,!chicken leg,!chicken wing
 steak|Steak, 150 g|340|40|steak,beef,pork,meat,gaļa
+meatballs|Meatballs, 5|285|18|!meatball,!kotlet,!frikadel
+hotdog|Hot dog|290|11|!hot dog,!hotdog,~sausage,~desa
 salmon|Salmon, 150 g|310|33|salmon,fish,tuna,cod,lasis
-rice|Rice, 150 g cooked|195|4|rice,risotto,sushi,buckwheat,quinoa,rīsi
+tuna|Tuna, 1 tin drained|130|29|!tuna,!tunci
+shrimp|Prawns, 100 g|100|21|~prawn,~shrimp,~garnel
+rice|Rice, 150 g cooked|195|4|rice,risotto,sushi,buckwheat,quinoa,rīsi,!rice cake
+sushi|Sushi, 8 pieces|350|12|!sushi,!suši
+paella|Paella or risotto, a plate|480|22|!paella,!risotto,!pilaf,!plov
+curry|Chicken curry with rice|600|35|!curry,!karij
 pasta|Pasta with tomato, a plate|380|13|pasta,spaghetti,noodle,lasagn
+spag|Spaghetti bolognese|560|30|!bolognese,!spaghetti
+lasagna|Lasagne, 400 g|620|33|!lasagn,!lazanj
+ramen|Noodle soup, a bowl|450|20|!ramen,!noodle,!pho 
+dumpling|Dumplings, 10|400|17|!dumpling,!pelmen,!gyoza,!pierogi
 potatoes|Potatoes, 200 g boiled|170|4|potato,fries,kartup
+fries|Fries, 120 g|370|4|!fries,!french fries,!frī
+sweetpotato|Sweet potato, 200 g|170|3|!sweet potato,!batāt
 salad|Green salad, a bowl|90|3|salad,greens,salāt
 broccoli|Broccoli, 100 g|35|2|broccoli,vegetable,veg
+carrot|Carrots, 2|50|1|~carrot,~burkān
+cucumber|Cucumber, half|25|1|~cucumber,~gurķ
+pepper|Pepper|30|1|~pepper,~paprik
+greens|Spinach or lettuce, 60 g|12|1|~spinach,~lettuce,~spināt
+corn|Sweetcorn, 100 g|90|3|~corn,!sweetcorn,~kukurūz
+peas|Peas, 100 g|80|5|~peas,~green peas,~zirnīš
+beans|Beans, 150 g|170|11|~bean,~lentil,~pupiņ
+olives|Olives, 30 g|45|0|~olive,~olīv
 tomato|Tomatoes, 3 small|30|1|tomato,tomāt
 soup|Soup, a bowl|180|6|soup,zupa,stew,ramen
+stew|Stew, a bowl|350|25|!stew,!chilli,!chili,!goulash,!sautēj
 sandwich|Sandwich|350|18|sandwich,wrap,bagel,kebab,taco
+burrito|Wrap|450|25|!wrap,!burrito,!tortilla
+kebab|Kebab in pitta|600|32|!kebab,!shawarma,!gyros,!pita,!kebab
+taco|Tacos, 2|340|18|!taco
+falafel|Falafel, 4|230|9|!falafel
+hummus|Hummus, 60 g|150|5|~hummus,~humus
 pizza|Pizza, 1 slice|285|12|pizza,pica
 burger|Burger|540|27|burger
 nuts|Nuts, 30 g|180|6|nut,almond,cashew,peanut,rieksti
+popcorn|Popcorn, 30 g|140|3|!popcorn
+crisps|Crisps, 50 g|265|3|!crisps,!chips,!čips
+pretzel|Pretzel|230|7|!pretzel
 shake|Protein shake|130|25|shake,protein,whey,smoothie
+bar|Protein bar|210|20|!protein bar,!energy bar,!batoniņ
 cookie|Cookies, 2|160|2|cookie,biscuit,cake,cepum,croissant
-chocolate|Chocolate, 25 g|135|2|choc,candy,sweet,šokol,ice cream`.split('\n').map(l=>{const[f,t,k,p,w]=l.split('|');return{f,t,k:+k,p:+p,w:w.split(',')}});
-const FOOD=Object.fromEntries(FOODS.map(f=>[f.f,f])),guess=t=>{t=' '+String(t).toLowerCase();return FOODS.find(f=>f.w.some(w=>t.includes(' '+w)))?.f||'cloche'};
+cake|Cake, 1 slice|350|4|!cake,!cheesecake,!kūka,!torte
+cupcake|Muffin|380|5|!muffin,!cupcake,!mafin
+donut|Doughnut|270|4|!donut,!doughnut,!virtul
+pie|Pie, 1 slice|300|3|!pie ,!apple pie,!pīrāg
+chocolate|Chocolate, 25 g|135|2|choc,candy,sweet,šokol,ice cream
+icecream|Ice cream, 2 scoops|200|4|!ice cream,!icecream,!gelato,!saldēj
+gummies|Gummy sweets, 50 g|170|3|!gumm,!haribo,!jelly,!marmelād
+candy|Sweets, 3|60|0|!candy,!sweets,!konfekt`.split('\n').map(l=>{const[f,t,k,p,w]=l.split('|');const ws=w.split(',');return{f,t,k:+k,p:+p,w:ws.map(x=>x.replace(/^[!~]/,'').trim()),/* ! a dish name beats its ingredients, ~ only if nothing else fits */o:['!','','~'].map(c=>ws.filter(x=>c?x[0]==c:!/^[!~]/.test(x)).map(x=>c?x.slice(1):x))}});
+const FOOD=Object.fromEntries(FOODS.map(f=>[f.f,f])),guess=t=>{t=' '+String(t).toLowerCase().replace(/[,.()/]/g,' ')+' ';for(const i of[0,1,2]){const f=FOODS.find(f=>f.o[i].some(w=>t.includes(' '+w)));if(f)return f.f}return'cloche'};
 // ---------- RECIPES FROM THE INTERNET ----------
 // Read on 28 December 2026 from each recipe's own page. Numbers are the site's own, for the plate named in the 8th column.
 // key | meals | picture | minutes | name | site | link | plate | kcal protein carbs fat sugar saturated fibre | main ingredients
@@ -199,7 +264,7 @@ omelette|b|eggs|12|Mushroom and cheese omelette|eggs 160, mushrooms 100, cheese 
 chickrice|ld|chicken|25|Lemon chicken with rice and broccoli|chicken breast 160, rice 70, broccoli 180, olive oil 9, lemon juice 15|Cook the rice.;Fry the chicken in the oil for 6 minutes a side.;Steam the broccoli for 4 minutes.;Squeeze the lemon over everything.
 lentilsoup|ld|soup|30|Red lentil and carrot soup|red lentils 80, carrots 120, onion 60, tinned tomatoes 150, olive oil 8, wholegrain bread 50|Soften the onion and carrot in the oil.;Add the lentils, tomatoes and 400 ml of water.;Simmer for 20 minutes, blend if you like, and serve with bread.
 tunasalad|l|salad|12|Tuna, bean and egg salad|tuna in water 110, kidney beans, cooked 100, eggs 60, salad leaves 60, tomatoes 120, cucumber 80, olive oil 10|Boil the egg for 8 minutes.;Toss the beans, vegetables and leaves with the oil.;Top with the tuna and egg.
-turkeywrap|l|sandwich|15|Turkey and hummus wrap|wrap 70, minced turkey 130, hummus 40, red pepper 80, salad leaves 40, olive oil 3|Fry the turkey in the oil with paprika until browned.;Spread hummus on the wrap.;Fill with turkey, pepper and leaves, then roll it up.
+turkeywrap|l|burrito|15|Turkey and hummus wrap|wrap 70, minced turkey 130, hummus 40, red pepper 80, salad leaves 40, olive oil 3|Fry the turkey in the oil with paprika until browned.;Spread hummus on the wrap.;Fill with turkey, pepper and leaves, then roll it up.
 buckchick|ld|chicken|25|Buckwheat bowl with chicken and beetroot|buckwheat 65, chicken breast 140, beetroot, cooked 120, feta 30, salad leaves 40, olive oil 7|Cook the buckwheat for 15 minutes.;Fry the chicken in the oil and slice it.;Serve with beetroot, leaves and crumbled feta.
 chickpeabowl|l|salad|15|Chickpea and feta couscous|couscous 60, chickpeas, cooked 130, feta 40, cucumber 100, tomatoes 120, olive oil 7, lemon juice 10|Pour 90 ml of hot water over the couscous and cover for 5 minutes.;Stir in everything else and season.
 jacket|l|potatoes|15|Baked potato with cottage cheese and tuna|potatoes 330, cottage 130, tuna in water 80, salad leaves 50, olive oil 4|Prick the potato and microwave for 9 minutes, or bake for an hour.;Split it and fill with cottage cheese and tuna.;Serve with leaves and oil.
@@ -207,11 +272,11 @@ friedrice|ld|rice|20|Egg fried rice with prawns|rice 70, prawns 130, eggs 60, pe
 coldbeet|l|soup|15|Cold beetroot soup with egg|beetroot, cooked 200, yoghurt 250, cucumber 100, eggs 60, potatoes 200|Boil the potatoes, and the egg for 8 minutes.;Grate the beetroot and cucumber into the yoghurt and thin with water.;Add dill, top with the egg and serve with the potatoes.
 capresesand|l|sandwich|8|Mozzarella, tomato and chicken sandwich|wholegrain bread 100, chicken breast 80, mozzarella 40, tomatoes 100, salad leaves 20, olive oil 4|Use chicken left from yesterday, or fry thin slices for 5 minutes.;Layer everything on the bread and toast until the cheese melts.
 salmonpot|d|salmon|30|Baked salmon with potatoes and green beans|salmon 140, potatoes 280, green beans 150, olive oil 5, lemon juice 10|Roast the halved potatoes in the oil at 200 °C for 30 minutes.;Add the salmon for the last 12 minutes.;Boil the beans for 4 minutes and finish with lemon.
-bolognese|d|pasta|35|Beef bolognese|pasta 75, lean minced beef 120, tinned tomatoes 200, carrots 60, onion 50, olive oil 4, cheese 10|Fry the onion and carrot in the oil, then brown the beef.;Add the tomatoes and simmer for 20 minutes.;Stir into the cooked pasta and grate the cheese on top.
+bolognese|d|spag|35|Beef bolognese|pasta 75, lean minced beef 120, tinned tomatoes 200, carrots 60, onion 50, olive oil 4, cheese 10|Fry the onion and carrot in the oil, then brown the beef.;Add the tomatoes and simmer for 20 minutes.;Stir into the cooked pasta and grate the cheese on top.
 beefstir|d|steak|20|Beef and pepper stir-fry|beef strips 150, red pepper 150, broccoli 100, rice 65, olive oil 8, soy sauce 15|Cook the rice.;Fry the beef on high heat for 2 minutes and take it out.;Fry the vegetables for 4 minutes, return the beef and add the soy sauce.
 codtray|d|salmon|30|Cod tray bake with tomatoes|cod 180, potatoes 280, tomatoes 200, courgette 120, olive oil 12|Slice the potatoes thinly and roast in the oil at 200 °C for 20 minutes.;Add the courgette, tomatoes and cod.;Bake for 12 more minutes.
-turkeychili|d|soup|35|Turkey chilli with beans|minced turkey 130, kidney beans, cooked 130, tinned tomatoes 200, red pepper 100, onion 50, rice 45, olive oil 4|Brown the turkey with the onion and pepper in the oil.;Add the tomatoes, beans, chilli and cumin.;Simmer for 20 minutes and serve with rice.
-chickcurry|d|chicken|30|Chicken and spinach curry|chicken breast 150, coconut milk 90, spinach 120, tinned tomatoes 120, onion 60, rice 60, olive oil 4|Soften the onion in the oil with curry powder.;Add the chicken, tomatoes and coconut milk, and simmer for 15 minutes.;Stir in the spinach and serve with rice.
+turkeychili|d|stew|35|Turkey chilli with beans|minced turkey 130, kidney beans, cooked 130, tinned tomatoes 200, red pepper 100, onion 50, rice 45, olive oil 4|Brown the turkey with the onion and pepper in the oil.;Add the tomatoes, beans, chilli and cumin.;Simmer for 20 minutes and serve with rice.
+chickcurry|d|curry|30|Chicken and spinach curry|chicken breast 150, coconut milk 90, spinach 120, tinned tomatoes 120, onion 60, rice 60, olive oil 4|Soften the onion in the oil with curry powder.;Add the chicken, tomatoes and coconut milk, and simmer for 15 minutes.;Stir in the spinach and serve with rice.
 porkcab|d|steak|30|Pork loin with braised cabbage|pork loin 150, white cabbage 200, carrots 60, potatoes 250, olive oil 8, cream 20|Boil the potatoes.;Braise the cabbage and carrot in half of the oil and a splash of water for 15 minutes.;Fry the pork for 3 minutes a side and stir the cream into the pan.
 tofubowl|d|broccoli|25|Crispy tofu with greens|tofu 180, broccoli 150, green beans 80, rice 60, olive oil 6, soy sauce 15|Press and cube the tofu, then fry in the oil until golden.;Steam the greens for 4 minutes.;Serve on rice with the soy sauce.
 sweetchick|d|chicken|35|Roast chicken with sweet potato|chicken breast 160, sweet potato 280, red pepper 100, salad leaves 50, feta 25, olive oil 8|Cube the sweet potato and pepper and roast in the oil at 200 °C for 15 minutes.;Add the chicken and roast for 18 more minutes.;Serve on leaves with feta.
@@ -463,7 +528,7 @@ const art=m=>m.f&&FOOD[m.f]?m.f:RECIPE[m.r]?.f||guess(m.t),many_=q=>q==.5?'½':q
 const plate=(q,l,ms,sl)=>{const a=ms.filter(m=>m.w==q),c=a.reduce((x,m)=>x+(+m.kcal||0),0),p=a.reduce((x,m)=>x+(+m.p||0),0),at_=spots(a.length),b=a.find(m=>m.id==bite);
 return`<div class="plate${q==sl?' on':''}" data-a="slot" data-v="${q}" data-plate="${q}"><h3><button data-a="slot" data-v="${q}" aria-pressed="${q==sl}">${l}</button><span>${c?num(c)+' kcal':''}</span></h3><div class="dish"><img src="${pic('plate')}" alt="">${a.slice(0,9).map((m,i)=>`<button class="fd${m.id==bite?' on':''}" data-key="${m.id}" data-a="bite" data-v="${m.id}" style="left:${at_[i][0]}%;top:${at_[i][1]}%;width:${at_[i][2]*.86}%${m.id==landing?';visibility:hidden':''}" aria-label="${esc(m.t)}, ${num(m.kcal)} kcal. Change or remove"><img src="img/f-${art(m)}.webp" alt="">${m.q&&m.q!=1?`<sup>${many_(m.q)}×</sup>`:''}</button>`).join('')}${a.length?'':`<div class="void">${q==sl?'Tap a food below<br>to fill this plate':'Empty'}</div>`}</div>
 <div class="tray">${b?`<div>${pen('meal',b.id,b.t,`${esc(b.t)}<small>${[b.kcal&&num(b.kcal)+' kcal',b.p&&num(b.p)+' g protein'].filter(Boolean).join(', ')||'No numbers'}</small>`)}${m2link(b)}</div><button data-a="part" data-v="-" aria-label="Smaller portion">−</button><button data-a="part" data-v="+" aria-label="Bigger portion">+</button><button data-a="uneat" data-v="${b.id}" aria-label="Remove ${esc(b.t)}">×</button>`:a.length?`<span>${a.slice(0,9).map(m=>esc(m.t.split(',')[0])).join(', ')}${a.length>9?` and ${a.length-9} more`:''}${p?`<small>${num(p)} g protein</small>`:''}</span>`:''}</div></div>`};
-const shelf=()=>{const q=nosh.trim().toLowerCase(),old=recent().filter(m=>!m.f||!FOOD[m.f]);return`${old.filter(m=>!q||m.t.toLowerCase().includes(q)).map(m=>`<button class="fo" data-key="o${m.id}" data-a="again" data-v="${m.id}"><img src="img/f-${art(m)}.webp" alt="">${esc(m.t)}<small>${m.kcal?num(m.kcal)+' kcal':'yours'}</small></button>`).join('')}${FOODS.filter(f=>!q||f.t.toLowerCase().includes(q)||f.w.some(w=>w.startsWith(q))).map(f=>`<button class="fo" data-key="f${f.f}" data-a="serve" data-v="${f.f}"><img src="img/f-${f.f}.webp" alt="">${f.t.split(/, (.*)/)[0]}<small>${f.t.includes(', ')?f.t.split(/, (.*)/)[1]+'<br>':''}${f.k} kcal</small></button>`).join('')||(old.length?'':`<p class="lab" style="grid-column:1/-1">Nothing like that here. Add it with your own numbers below.</p>`)}`};
+const shelf=()=>{const q=nosh.trim().toLowerCase(),old=recent().filter(m=>!m.f||!FOOD[m.f]);return`${old.filter(m=>!q||m.t.toLowerCase().includes(q)).map(m=>`<button class="fo" data-key="o${m.id}" data-a="again" data-v="${m.id}"><img src="img/f-${art(m)}.webp" alt="">${esc(m.t)}<small>${m.kcal?num(m.kcal)+' kcal':'yours'}</small></button>`).join('')}${FOODS.filter(f=>!q||f.t.toLowerCase().includes(q)||f.w.some(w=>w.startsWith(q))).map(f=>`<button class="fo" data-key="f${f.f}" data-a="serve" data-v="${f.f}"><img loading="lazy" src="img/f-${f.f}.webp" alt="">${f.t.split(/, (.*)/)[0]}<small>${f.t.includes(', ')?f.t.split(/, (.*)/)[1]+'<br>':''}${f.k} kcal</small></button>`).join('')||(old.length?'':`<p class="lab" style="grid-column:1/-1">Nothing like that here. Add it with your own numbers below.</p>`)}`};
 // Water, plates and foods. In his planner they live on the Macros page, in hers under Fitness
 const foodPart=()=>{const d=S.days[day]||{},t=S.fit,ms=d.meals||[],k=ms.reduce((a,m)=>a+(+m.kcal||0),0),pr=ms.reduce((a,m)=>a+(+m.p||0),0),w=+d.water||0,goal=aimW(),sl=slotNow();const sum1=(key,v,g,u)=>`<div><svg viewBox="-52 -52 104 104" aria-hidden="true">${moon(g?sum(v/g):v?1:0,50,'t'+key)}</svg><span><b data-k="n${key}" data-n="${v}">${num(v)}</b>${g?`of ${num(g)} ${u}`:u}</span></div>`;
 return`<div class="food wide"><section class="c wet" id="wet"><div class="t"><h2>Water</h2>${pen('fit','','your water goal',goal?goal*250/1000+' l a day':'Set a goal')}</div><div id="glass" data-keep></div><div class="big"><span data-k="nw" data-p="100" data-n="${w*.25}">${w*.25}</span> <small>l, ${w}${goal?' of '+goal:''} ${(goal||w)==1?'glass':'glasses'}</small></div><div class="pour"><button data-a="sip" data-v="-1" aria-label="Take back one glass">−</button><button class="gold" data-a="sip" data-v="1">Drink a glass</button></div></section>

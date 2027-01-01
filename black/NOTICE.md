@@ -1,1 +1,2 @@
 Font: Sora, SIL Open Font License 1.1. Body mesh from MakeHuman (CC0). Muscle outline notice: see the top of body.js.
+Food pictures: most of those added in January 2027 (img/f-*.webp) are Fluent Emoji by Microsoft, MIT License, Copyright (c) Microsoft Corporation, toned and resized, taken from the package @lobehub/fluent-emoji-3d. The energy drink, gummies, lasagne, protein bar, crisps, meatballs, tuna and hummus were made for this planner.
